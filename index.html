@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReferenceCheck</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header>
+      <p class="eyebrow">Web and citation research assistant</p>
+      <h1>Check sources with evidence</h1>
+      <p class="subtitle">Review claims from a public webpage or check whether a citation matches a Crossref record. Neither check can prove every statement on a page true or false.</p>
+    </header>
+
+    <section class="card">
+      <h2>Check claims on a webpage</h2>
+      <p class="section-help">Paste a public page URL. AI will try to read it, identify a few checkable claims, and compare them with web-search sources.</p>
+      <label for="urlInput">Public webpage URL</label>
+      <input id="urlInput" type="url" inputmode="url" placeholder="https://example.com/article">
+      <div class="actions">
+        <button id="urlCheckButton" type="button">Analyze claims</button>
+      </div>
+      <p id="urlStatus" class="status" role="status"></p>
+      <div id="urlResults" class="url-results hidden">
+        <h3>Claim review</h3>
+        <p class="disclaimer">This is an AI-assisted review, not a definitive fact-check. Search coverage may be incomplete, and sources can disagree.</p>
+        <div id="urlReport" class="url-report" aria-live="polite"></div>
+        <h3>Sources returned by search</h3>
+        <ul id="urlSources" class="url-sources"></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <label for="inputText">Text or references</label>
+      <textarea id="inputText" rows="10" placeholder="Paste references here, for example:&#10;Doms C.A., Taubitz J.L. (1989). A survey of reference accuracy...&#10;or:&#10;Previous studies reported citation errors (Reddy et al., 2008)."></textarea>
+
+      <div class="actions">
+        <button id="checkButton" type="button">Check references</button>
+        <button id="clearButton" class="secondary" type="button">Clear</button>
+      </div>
+
+      <details class="ai-options">
+        <summary>AI setup and privacy</summary>
+        <p>A Google Gemini API key is required for webpage analysis. The entered URL and prompt are sent to Google Gemini, which may access the URL and Google Search. Do not submit private pages, signed links, or URLs containing access tokens. The key stays in this page session and is not saved by the app. Without a key, citation checks still use local extraction and Crossref.</p>
+        <label for="apiKey">Gemini API key</label>
+        <input id="apiKey" type="password" placeholder="Required for webpage analysis; never saved by the app">
+      </details>
+
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section id="resultsSection" class="card hidden">
+      <div class="results-heading">
+        <h2>Verification results</h2>
+        <button id="exportButton" class="secondary" type="button">Export CSV</button>
+      </div>
+      <div id="summary" class="summary"></div>
+      <div id="results"></div>
+    </section>
+
+    <section class="card limitations">
+      <h2>What this tool can and cannot tell you</h2>
+      <ul>
+        <li><strong>Webpage claim review:</strong> checks selected claims using retrieved page content and search sources; it does not judge every sentence or establish certainty.</li>
+        <li><strong>DOI found:</strong> Crossref has a record for that DOI; this alone does not confirm it matches your citation.</li>
+        <li><strong>Likely match:</strong> title words and any available year or author agree, but a person must confirm it.</li>
+        <li><strong>Cannot verify:</strong> whether the cited claim supports the passage's argument.</li>
+        <li><strong>Not reliable for:</strong> books, theses, preprints, or sources absent from Crossref.</li>
+        <li><strong>Human review required:</strong> any ambiguous citation or claim review, especially for consequential decisions.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
